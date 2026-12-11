@@ -15,6 +15,10 @@ Oryx key index ↔ name ↔ Yuzu id tables are in scripts/common.py (geometry er
 ## Oryx (configure.zsa.io) — layout Y6DDQ "Ergodox Baselight V16", forked from V15 eLNjy
 - No write API. Read-back: GraphQL `POST https://oryx.zsa.io/graphql` with `Bearer localStorage.jwtToken`
   (query in scripts/oryx_browser.js `__pull`). Always verify a compile by pulling the new revision hash.
+- Read-back from the shell (Dec 11, new account): `python3 scripts/oryx_pull.py` POSTs the same query with NO sign-in
+  or token (the layout is public) and writes oryx/snapshot_<rev>.json in the __pull shape (prints rev + createdAt).
+  Needs oryx.zsa.io allowed in the environment's network settings (Nat allowed it Dec 11). Use it to verify every
+  compile, then `python3 scripts/oryx_diff.py` (key-for-key against master). Tested: reproduces snapshot_XbpMoW.json.
 - Editing is via the UI in the built-in browser pane. After every compile the layout is READ-ONLY until the
   "Modify layout" link is clicked (find it with `find`, click by ref). First-time: Oryx needs "Detect my keyboard"
   (STM32 chip) before it allows editing.
@@ -125,7 +129,7 @@ The v7 User Guide (1180 pp) was uploaded to the session; extract with pdftotext 
 - diagram.html is delivered as a claude.ai artifact page: an attached .html file opens as raw HTML for Nat.
 - Browser in the new account (Dec 11 check): it is a cloud browser with NO JavaScript console, so oryx_browser.js /
   yuzu_browser.js cannot be pasted and `__pull` cannot run. The container itself is blocked from oryx.zsa.io (proxy 403),
-  so the GraphQL read-back can't be curled either, unless Nat allows that host in the environment's network settings.
+  so the GraphQL read-back couldn't be curled either until Nat allowed that host (done Dec 11: use scripts/oryx_pull.py).
   What does work: the public layout page configure.zsa.io/ergodox-ez-st/layouts/Y6DDQ/latest/<layer> loads WITHOUT
   sign-in, and its page snapshot lists every key's link (/latest/<layer>/<idx>) with its label, so labels and which keys
   are set can be compared per layer; codes and modifiers are not shown. The revision id is not shown either.

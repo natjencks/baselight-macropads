@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare master.yaml against an Oryx snapshot (oryx/snapshot_<rev>.json, as pulled by scripts/oryx_pull.js)
+"""Compare master.yaml against an Oryx snapshot (oryx/snapshot_<rev>.json, as written by scripts/oryx_pull.py or __pull in oryx_browser.js)
 and print the edits Oryx needs: per layer/key, the tap/hold action and the label.
 Exit 0 when in sync.  Usage: oryx_diff.py [snapshot.json]  (default: latest snapshot named in master.yaml)"""
 import json, sys
