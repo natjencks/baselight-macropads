@@ -116,3 +116,10 @@ R3B L2 Fold Shot into Top Strip Alt+\; R7D L1 CUR TAPE F19; R7E Left Win. Confir
 Shortcut sheets: the 8-page Typst "Baselight_v7.0_KB_Shortcuts_Linux.pdf" (maintained copy, dated 2026-10-20) and FilmLight's
 6-page QR-1051; they agree except Play Current Shot (Shift+Ctrl+Space in QR-1051) and FPS (Ctrl+F in Typst — wrong, that's Paste Strips).
 The v7 User Guide (1180 pp) was uploaded to the session; extract with pdftotext -layout to grep (Zoom/Pan Ganging p.449, gestural p.86).
+
+## New Claude account (Dec 2026)
+- Clone the repo OUTSIDE /mnt/project-files (e.g. /tmp or /home/user): files written into that shared folder get C2PA
+  metadata injected, which would pollute commits. Copy only deliverables (diagram.html) into the shared folder.
+- The channel chat itself has no repo write access. Repo pushes run in a helper (thread) session, which can push once the
+  repo has been added to the channel's sources.
+- diagram.html is delivered as a claude.ai artifact page: an attached .html file opens as raw HTML for Nat.
