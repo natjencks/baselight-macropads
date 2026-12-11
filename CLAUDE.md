@@ -130,3 +130,7 @@ The v7 User Guide (1180 pp) was uploaded to the session; extract with pdftotext 
   sign-in, and its page snapshot lists every key's link (/latest/<layer>/<idx>) with its label, so labels and which keys
   are set can be compared per layer; codes and modifiers are not shown. The revision id is not shown either.
   The Print layout page stays on "Loading". Yuzu: the browser starts signed out; the account icon opens an email sign-in.
+  Once Nat signed in (by taking control, Dec 11), the Playground still had an invisible overlay (an empty iframe) that
+  made every mouse click time out; the keyboard works: Tab three times from page load focuses "Open", Enter opens
+  "My custom sets". It listed exactly the six icon designs (no Load More). Each entry has a delete icon beside it:
+  don't click near it. Opening a design and reading its JSON is impractical here without a JS console.
