@@ -123,3 +123,10 @@ The v7 User Guide (1180 pp) was uploaded to the session; extract with pdftotext 
 - The channel chat itself has no repo write access. Repo pushes run in a helper (thread) session, which can push once the
   repo has been added to the channel's sources.
 - diagram.html is delivered as a claude.ai artifact page: an attached .html file opens as raw HTML for Nat.
+- Browser in the new account (Dec 11 check): it is a cloud browser with NO JavaScript console, so oryx_browser.js /
+  yuzu_browser.js cannot be pasted and `__pull` cannot run. The container itself is blocked from oryx.zsa.io (proxy 403),
+  so the GraphQL read-back can't be curled either, unless Nat allows that host in the environment's network settings.
+  What does work: the public layout page configure.zsa.io/ergodox-ez-st/layouts/Y6DDQ/latest/<layer> loads WITHOUT
+  sign-in, and its page snapshot lists every key's link (/latest/<layer>/<idx>) with its label, so labels and which keys
+  are set can be compared per layer; codes and modifiers are not shown. The revision id is not shown either.
+  The Print layout page stays on "Loading". Yuzu: the browser starts signed out; the account icon opens an email sign-in.
